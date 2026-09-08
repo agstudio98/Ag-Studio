@@ -37,19 +37,30 @@ function initCatalogFilters() {
     // Store all projects initially
     const allProjects = Array.from(catalogGrid.querySelectorAll('.portfolio-item'));
 
-    function updateCatalog() {
-        const searchTerm = searchInput.value.toLowerCase();
+    function updateCatalog(shouldScroll = false) {
+        const searchTerm = (searchInput.value || '').toLowerCase().trim();
         const relevanceTerm = relevanceFilter.value;
         const techTerm = techFilter.value;
 
         // Filter projects
         filteredProjects = allProjects.filter(project => {
-            const title = project.querySelector('h3').textContent.toLowerCase();
-            const description = project.querySelector('p').textContent.toLowerCase();
+            const title = (project.querySelector('h3') ? project.querySelector('h3').textContent : '').toLowerCase();
+            const description = (project.querySelector('p') ? project.querySelector('p').textContent : '').toLowerCase();
+            const esDesc = (project.dataset.esDesc || '').toLowerCase();
+            const enDesc = (project.dataset.enDesc || '').toLowerCase();
+            const esTitle = (project.dataset.esTitle || '').toLowerCase();
+            const enTitle = (project.dataset.enTitle || '').toLowerCase();
             const relevance = project.dataset.relevance;
             const tech = project.dataset.tech;
 
-            const matchesSearch = title.includes(searchTerm) || description.includes(searchTerm);
+            const matchesSearch = !searchTerm || 
+                title.includes(searchTerm) || 
+                description.includes(searchTerm) || 
+                esDesc.includes(searchTerm) || 
+                enDesc.includes(searchTerm) || 
+                esTitle.includes(searchTerm) || 
+                enTitle.includes(searchTerm);
+
             const matchesRelevance = relevanceTerm === 'all' || relevance === relevanceTerm;
             const matchesTech = techTerm === 'all' || tech === techTerm;
 
@@ -61,10 +72,13 @@ function initCatalogFilters() {
 
         // Reset to first page when filtering
         renderPagination();
-        showPage(1);
+        showPage(1, shouldScroll);
     }
 
-    function showPage(page) {
+    // Expose globally for language updates
+    window.updateCatalog = () => updateCatalog(false);
+
+    function showPage(page, shouldScroll = false) {
         currentPage = page;
         const startIndex = (page - 1) * projectsPerPage;
         const endIndex = startIndex + projectsPerPage;
@@ -87,12 +101,14 @@ function initCatalogFilters() {
         // Update pagination buttons
         renderPagination();
 
-        // Scroll to the top of the catalog explorer section
-        const explorerSection = document.getElementById('explorar-todo');
-        if (explorerSection) {
-            const headerHeight = document.getElementById('header').offsetHeight;
-            const targetPosition = explorerSection.getBoundingClientRect().top + window.scrollY - headerHeight;
-            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        // Scroll to the top of the catalog explorer section if explicitly requested
+        if (shouldScroll) {
+            const explorerSection = document.getElementById('explorar-todo');
+            if (explorerSection) {
+                const headerHeight = document.getElementById('header').offsetHeight;
+                const targetPosition = explorerSection.getBoundingClientRect().top + window.scrollY - headerHeight;
+                window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+            }
         }
     }
 
@@ -107,7 +123,7 @@ function initCatalogFilters() {
         const maxVisible = isMobile ? 3 : 5;
 
         // Previous Arrow
-        const prevBtn = createPageBtn('<i class="fas fa-chevron-left"></i>', () => showPage(currentPage - 1));
+        const prevBtn = createPageBtn('<i class="fas fa-chevron-left"></i>', () => showPage(currentPage - 1, true));
         if (currentPage === 1) prevBtn.disabled = true;
         paginationContainer.appendChild(prevBtn);
 
@@ -121,7 +137,7 @@ function initCatalogFilters() {
 
         // Ellipsis and First Page
         if (startPage > 1) {
-            paginationContainer.appendChild(createPageBtn(1, () => showPage(1)));
+            paginationContainer.appendChild(createPageBtn(1, () => showPage(1, true)));
             if (startPage > 2) {
                 const dots = document.createElement('span');
                 dots.textContent = '...';
@@ -131,7 +147,7 @@ function initCatalogFilters() {
         }
 
         for (let i = startPage; i <= endPage; i++) {
-            const btn = createPageBtn(i, () => showPage(i));
+            const btn = createPageBtn(i, () => showPage(i, true));
             if (i === currentPage) {
                 btn.classList.add('active');
             }
@@ -146,11 +162,11 @@ function initCatalogFilters() {
                 dots.style.margin = '0 5px';
                 paginationContainer.appendChild(dots);
             }
-            paginationContainer.appendChild(createPageBtn(totalPages, () => showPage(totalPages)));
+            paginationContainer.appendChild(createPageBtn(totalPages, () => showPage(totalPages, true)));
         }
 
         // Next Arrow
-        const nextBtn = createPageBtn('<i class="fas fa-chevron-right"></i>', () => showPage(currentPage + 1));
+        const nextBtn = createPageBtn('<i class="fas fa-chevron-right"></i>', () => showPage(currentPage + 1, true));
         if (currentPage === totalPages) nextBtn.disabled = true;
         paginationContainer.appendChild(nextBtn);
     }
