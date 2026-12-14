@@ -1739,6 +1739,14 @@ p {
     margin: 0 auto 40px;
 }
 
+.hero-catalog .hero-buttons {
+    justify-content: center;
+}
+
+#coleccion-completa .section-title {
+    font-size: 2rem;
+}
+
 /* Section Divider */
 .section-divider {
     width: 60px;
@@ -2155,6 +2163,10 @@ p {
         width: 100%;
         gap: 15px;
     }
+
+    .hero-catalog .hero-buttons .btn {
+        width: fit-content;
+    }
     
     .btn {
         width: 100%;
@@ -2174,6 +2186,10 @@ p {
 
     .section-title {
         font-size: 1.75rem;
+    }
+
+    #coleccion-completa .section-title {
+        font-size: 1.45rem;
     }
 }
 
