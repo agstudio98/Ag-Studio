@@ -719,6 +719,20 @@ const CATALOG_PROJECTS = [
         "en_title": "Boticario",
         "es_desc": "Plataforma web para exploración y compra de libros online",
         "en_desc": "Web platform for online book exploration, previews and purchasing."
+    },
+    {
+        "id": 62,
+        "es_title": "Brigada Hostel",
+        "en_title": "Brigada Hostel",
+        "es_desc": "Sistema hotelero para gestionar reservas. Proyecto realizado en equipo; Ag Studio desarrolló el dashboard.",
+        "en_desc": "Hotel system for managing reservations. Built as a team project; Ag Studio developed the dashboard."
+    },
+    {
+        "id": 63,
+        "es_title": "Ag Tech",
+        "en_title": "Ag Tech",
+        "es_desc": "Catálogo y sistema de inventario y stock para un negocio de insumos tecnológicos.",
+        "en_desc": "Catalog and inventory management system for a technology supplies business."
     }
 ];
 
