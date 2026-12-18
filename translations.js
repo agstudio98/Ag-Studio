@@ -163,6 +163,46 @@ const TRANSLATIONS = {
 };
 
 const STAR_PRODUCTS = {
+    "brigada": {
+        "es": {
+            "title": "Brigada Hostel <span>(Sistema hotelero)</span>",
+            "desc": "Sistema hotelero con gestión de reservas. Proyecto realizado en equipo; Ag Studio desarrolló el dashboard.",
+            "features": [
+                "Gestión de reservas",
+                "Dashboard administrativo",
+                "Desarrollo en equipo"
+            ]
+        },
+        "en": {
+            "title": "Brigada Hostel <span>(Hotel system)</span>",
+            "desc": "Hotel system with reservation management. Built as a team project; Ag Studio developed the dashboard.",
+            "features": [
+                "Reservation management",
+                "Administrative dashboard",
+                "Team project"
+            ]
+        }
+    },
+    "agtech": {
+        "es": {
+            "title": "Ag Tech <span>(Insumos tecnológicos)</span>",
+            "desc": "Catálogo y sistema de inventario y stock para un negocio de insumos tecnológicos.",
+            "features": [
+                "Catálogo de productos",
+                "Gestión de inventario",
+                "Control de stock"
+            ]
+        },
+        "en": {
+            "title": "Ag Tech <span>(Technology supplies)</span>",
+            "desc": "Catalog and inventory management system for a technology supplies business.",
+            "features": [
+                "Product catalog",
+                "Inventory management",
+                "Stock control"
+            ]
+        }
+    },
     "ecodev": {
         "es": {
             "title": "EcoDev <span>(Sostenibilidad)</span>",
