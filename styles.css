@@ -1779,6 +1779,16 @@ p {
     gap: 40px;
 }
 
+.star-card-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.star-card-entry:nth-child(even) .star-card {
+    flex-direction: row-reverse;
+}
+
 .star-card {
     display: flex;
     background: var(--bg-primary);
@@ -1788,10 +1798,6 @@ p {
     transition: var(--transition-slow);
     position: relative;
     box-shadow: 0 10px 30px var(--shadow-color);
-}
-
-.star-card:nth-child(even) {
-    flex-direction: row-reverse;
 }
 
 .star-card:hover {
@@ -1887,6 +1893,34 @@ p {
     font-size: 0.8rem;
 }
 
+
+.apk-download {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition-medium);
+}
+
+.apk-download:hover {
+    color: var(--bg-primary);
+    background: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.apk-download small {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
 /* Animations for Star Cards */
 .star-card.fade-in {
     opacity: 0;
@@ -1900,7 +1934,7 @@ p {
 
 /* Responsive Star Cards */
 @media (max-width: 992px) {
-    .star-card, .star-card:nth-child(even) {
+    .star-card, .star-card-entry:nth-child(even) .star-card {
         flex-direction: column;
     }
     
@@ -2063,7 +2097,7 @@ p {
         gap: 15px;
     }
 
-    .star-card, .star-card:nth-child(even) {
+    .star-card, .star-card-entry:nth-child(even) .star-card {
         flex-direction: column;
     }
 
